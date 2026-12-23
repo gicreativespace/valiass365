@@ -188,6 +188,9 @@ function renderDay(dayNum) {
     : (lang === "te" ? "🌅 ఉదయపు ప్రేరణ" : "🌅 Morning Motivation");
   document.getElementById("focus-text").textContent = isNight
     ? item.night_reflection[lang] : item.daily_takeaway[lang];
+  document.getElementById("focus-person-name").textContent = item.personality[lang] || "";
+  document.getElementById("focus-person-role").textContent = (lang === "te" ? item.personality.role_te : item.personality.role_en) || "";
+  document.getElementById("focus-person").hidden = !item.personality[lang];
   document.querySelectorAll(".cal-cell").forEach(cell => {
     cell.classList.toggle("active-day", Number(cell.dataset.day) === currentDay);
   });
