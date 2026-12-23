@@ -591,3 +591,23 @@ if ("speechSynthesis" in window) {
 window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 initApp();
+// ===== Welcome Splash Screen Control =====
+(function initSplashScreen() {
+  const splash = document.getElementById('splashScreen');
+  const enterBtn = document.getElementById('enterAppBtn');
+  if (!splash) return;
+
+  const hideSplash = () => {
+    splash.classList.add('splash-hidden');
+    setTimeout(() => {
+      splash.remove();
+    }, 500);
+  };
+
+  if (enterBtn) {
+    enterBtn.addEventListener('click', hideSplash);
+  }
+
+  // Automatically dismiss after 2.6 seconds if user doesn't tap early
+  setTimeout(hideSplash, 2600);
+})();
