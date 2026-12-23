@@ -409,3 +409,11 @@ body { --credit-height:32px; --nav-height:76px; padding-bottom:calc(var(--credit
 .bottom-ribbon, body.night-mode .bottom-ribbon { bottom:calc(var(--credit-height) + env(safe-area-inset-bottom, 0px)); height:var(--nav-height); }
 .app-footer { position:fixed; bottom:0; left:0; right:0; height:calc(var(--credit-height) + env(safe-area-inset-bottom, 0px)); padding:0 0 env(safe-area-inset-bottom, 0px); margin:0; display:flex; align-items:center; justify-content:center; background:#fffaf3; border-top:1px solid #ece7df; z-index:31; }
 .app-footer .gi-credit-btn { font-size:14px; color:#526173; padding:4px 10px; text-decoration:none; }
+
+
+/* Header morning / night switch */
+#mode-btn { display:inline-flex; align-items:center; gap:8px; font-size:0; padding:8px 12px; min-height:40px; border:1px solid #e2e5df; background:#fffaf3; color:#344b65; }
+#mode-btn::before { content:""; width:40px; height:22px; border-radius:20px; background:radial-gradient(circle at 11px 11px,#fff 0 8px,transparent 9px),#f1cda3; }
+#mode-btn::after { content:"Morning"; font-size:15px; font-weight:600; }
+body.night-mode #mode-btn::before { background:radial-gradient(circle at 29px 11px,#fff 0 8px,transparent 9px),#aebfd5; }
+body.night-mode #mode-btn::after { content:"Night"; }
