@@ -353,3 +353,52 @@ body.morning-mode { background:#fcfbf8; background-image:linear-gradient(135deg,
 .splash-card { background:#fffefa; }
 body.night-mode { --bg:#20262f; --card:#2a313b; --text:#f1f3f5; --muted:#b7c0cb; }
 body.night-mode .datetime-card,body.night-mode .quote-box,body.night-mode .bubble { background:#303944; color:#edf1f5; }
+
+
+/* Readable premium interface: light palette in both modes */
+:root, body.night-mode {
+ --bg:#faf9f6; --card:#ffffff; --text:#243449; --muted:#526173;
+ --gold:#936037; --maroon:#80594c; --teal:#416b5b; --border:#e2e5df;
+}
+body { font-size:18px; line-height:1.6; color:var(--text); }
+body.morning-mode, body.night-mode { background:linear-gradient(135deg,#fff8ef 0%,#fff 48%,#f1f8f2 100%); background-attachment:fixed; }
+.app-header, body.night-mode .app-header {
+ background:linear-gradient(100deg,#fff5e9,#fff 50%,#eef7ef);
+ color:var(--text); padding:16px clamp(16px,4vw,64px); border-bottom:1px solid var(--border);
+}
+.app-header h1, body.night-mode .app-header h1 { color:#243c5c; font-size:1.55rem; }
+.tagline { font-size:0.95rem; }
+.container { max-width:1040px; padding:24px clamp(14px,3vw,32px); }
+.datetime-card, body.night-mode .datetime-card {
+ background:linear-gradient(110deg,#fff2e3,#fff 50%,#edf7ee);
+ color:var(--text); padding:18px 22px; gap:12px; border:1px solid var(--border);
+}
+.day-badge,.live-date,.live-time { font-size:1rem; color:#344b65; }
+.welcome-card,body.night-mode .welcome-card {
+ background:linear-gradient(115deg,#fff6eb,#fff 55%,#eff8f0);
+ color:var(--text); padding:22px; gap:20px; border:1px solid var(--border);
+}
+.welcome-text h2,body.night-mode .welcome-text h2 { color:#263e5d; font-size:1.6rem; }
+.welcome-text p,.bubble,.quote-box { font-size:1.12rem; line-height:1.65; }
+.legend-card,body.night-mode .legend-card { background:#fff; color:var(--text); padding:clamp(18px,3vw,32px); }
+.legend-header h3,body.night-mode .legend-header h3 { font-size:1.5rem; color:#263e5d; }
+.legend-role,.theme-chip { font-size:0.95rem; }
+.bubble,body.night-mode .bubble { background:#f3f7fa; color:var(--text); }
+.action-bubble,body.night-mode .action-bubble { background:#eff7f0; }
+.quote-box,body.night-mode .quote-box { background:#fff4e6; color:#59442f; }
+.play-btn,.stop-btn,.pill-btn,.splash-btn { font-size:1rem; }
+.bottom-ribbon,body.night-mode .bottom-ribbon { background:#fff; height:76px; }
+.nav-item { color:#526173; font-size:1.35rem; min-width:60px; }
+.nav-item small { font-size:0.9rem; }
+.nav-item.active { color:#244f7b; }
+body { padding-bottom:92px; }
+@media (max-width:600px) {
+ .container { padding:14px; }
+ .app-header { padding:12px; }
+ .welcome-card { padding:14px; gap:12px; }
+ .welcome-text h2 { font-size:1.3rem; }
+ .welcome-text p,.bubble,.quote-box { font-size:1rem; }
+ .datetime-card { padding:14px; }
+ .tagline { display:none; }
+ .nav-item small { font-size:0.78rem; }
+}
