@@ -260,22 +260,14 @@ function speakEpisode() {
   const voices = window.speechSynthesis.getVoices();
   const matchedVoice =
     voices.find(v => v.lang.toLowerCase().includes(lang === "te" ? "te" : "en-in")) ||
-Good catch—there are two syntax bugs in your pasted code where backticks (`) got stripped out during copy-pasting. Without those backticks, the JavaScript file will fail to run.
+You accidentally pasted the chat explanation text right inside the middle of your app.js file (around line 222)!
+Here is the complete, clean, 100% error-free app.js with that accidental text removed and your Welcome Splash Screen included cleanly at the bottom.
 
-The Two Mistakes to Fix
+How to Replace app.js
 
-1. In speakEpisode() (around line 217):
-	• Broken: ${item.personality[lang]}. ${item.subbu_story[lang]}. ${item.quote[lang]}
-	• Fixed (add backticks): `${item.personality[lang]}. ${item.subbu_story[lang]}. ${item.quote[lang]}`
-2. In switchTab() (around line 239):
-	• Broken: document.getElementById(tab-${tabName}).classList.add("active");
-	• Fixed (add backticks): document.getElementById(`tab-${tabName}`).classList.add("active");
-3. Optional Improvement in fallbackData:
-	• Change "web_image_url": "https://wikimedia.org" to "web_image_url": "" so it doesn't try to load a webpage URL as an image when q1.json isn't loaded yet.
-
-Clean, Corrected app.js (Zero Backticks Needed—100% Copy-Paste Safe)
-
-To prevent backticks from ever getting stripped again, here is the exact corrected app.js using standard + string joining instead of backticks:
+1. Open app.js in your GitHub repository and click the Edit (pencil) icon.
+2. Select everything (Ctrl+A / Cmd+A), delete it, and paste the clean code below.
+3. Click Commit changes (and do a hard refresh Ctrl+Shift+R on your live site).
 javascript
 let currentLang = "en";
 let isNight = false;
@@ -593,21 +585,18 @@ window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(
 initApp();
 // ===== Welcome Splash Screen Control =====
 (function initSplashScreen() {
-  const splash = document.getElementById('splashScreen');
-  const enterBtn = document.getElementById('enterAppBtn');
-  if (!splash) return;
-
-  const hideSplash = () => {
-    splash.classList.add('splash-hidden');
-    setTimeout(() => {
-      splash.remove();
-    }, 500);
-  };
-
-  if (enterBtn) {
-    enterBtn.addEventListener('click', hideSplash);
-  }
-
-  // Automatically dismiss after 2.6 seconds if user doesn't tap early
-  setTimeout(hideSplash, 2600);
+const splash = document.getElementById("splashScreen");
+const enterBtn = document.getElementById("enterAppBtn");
+if (!splash) return;
+const hideSplash = () => {
+splash.classList.add("splash-hidden");
+setTimeout(() => {
+splash.remove();
+}, 500);
+};
+if (enterBtn) {
+enterBtn.addEventListener("click", hideSplash);
+}
+// Automatically dismiss after 2.6 seconds if user doesn't tap early
+setTimeout(hideSplash, 2600);
 })();
