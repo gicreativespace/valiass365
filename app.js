@@ -330,5 +330,5 @@ if (enterBtn) {
 enterBtn.addEventListener("click", hideSplash);
 }
 // Automatically dismiss after 2.6 seconds if user doesn't tap early
-setTimeout(hideSplash, 2000);
+setTimeout(hideSplash, 1550);
 })();
