@@ -87,11 +87,14 @@
         <!-- Golden Quote -->
         <blockquote class="quote-box" id="daily-quote"></blockquote>
 
-        <!-- Morning Action / Night Reflection -->
-        <div class="dialogue-row">
-          <img src="assets/suri.png" alt="Suri" class="avatar-sm" />
-          <div class="bubble action-bubble">
-            <strong id="focus-label">Morning Confidence Boost:</strong>
+        <!-- Morning / Evening inspiration -->
+        <div class="inspiration-section">
+          <div class="inspiration-tabs" role="group" aria-label="Inspiration">
+            <button type="button" id="morning-tab" onclick="selectInspiration('morning')" aria-pressed="false">🌅 Morning Motivation</button>
+            <button type="button" id="evening-tab" onclick="selectInspiration('evening')" aria-pressed="false">🌙 Evening Inspiration</button>
+          </div>
+          <div class="inspiration-panel" id="inspiration-panel">
+            <strong id="focus-label"></strong>
             <p id="focus-text"></p>
             <div class="focus-person" id="focus-person">
               <span class="focus-person-icon" aria-hidden="true">✦</span>
