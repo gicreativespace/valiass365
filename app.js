@@ -1,5 +1,10 @@
 let currentLang = "en";
 let isNight = false;
+let inspirationChoice = null;
+function selectInspiration(period) {
+  inspirationChoice = period;
+  renderDay(currentDay);
+}
 let darkTheme = false;
 function syncTimePeriod() {
   const hour = new Date().getHours();
@@ -182,12 +187,18 @@ function renderDay(dayNum) {
     realImg.src = item.personality.web_image_url;
   }
 
-  // Time-based inspiration, independent of the colour theme.
-  document.getElementById("focus-label").textContent = isNight
-    ? (lang === "te" ? "🌙 సాయంత్రపు స్ఫూర్తి" : "🌙 Evening Inspiration")
-    : (lang === "te" ? "🌅 ఉదయపు ప్రేరణ" : "🌅 Morning Motivation");
-  document.getElementById("focus-text").textContent = isNight
-    ? item.night_reflection[lang] : item.daily_takeaway[lang];
+  const period = inspirationChoice || (isNight ? "evening" : "morning");
+  const morning = period === "morning";
+  const morningBtn = document.getElementById("morning-tab");
+  const eveningBtn = document.getElementById("evening-tab");
+  morningBtn.textContent = lang === "te" ? "🌅 ఉదయపు ప్రేరణ" : "🌅 Morning Motivation";
+  eveningBtn.textContent = lang === "te" ? "🌙 సాయంత్రపు స్ఫూర్తి" : "🌙 Evening Inspiration";
+  morningBtn.setAttribute("aria-pressed", String(morning));
+  eveningBtn.setAttribute("aria-pressed", String(!morning));
+  document.getElementById("inspiration-panel").dataset.period = period;
+  document.getElementById("focus-label").textContent = morning ? morningBtn.textContent : eveningBtn.textContent;
+  const message = morning ? item.daily_takeaway : item.night_reflection;
+  document.getElementById("focus-text").textContent = (message && message[lang]) || "";
   document.getElementById("focus-person-name").textContent = item.personality[lang] || "";
   document.getElementById("focus-person-role").textContent = (lang === "te" ? item.personality.role_te : item.personality.role_en) || "";
   document.getElementById("focus-person").hidden = !item.personality[lang];
