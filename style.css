@@ -335,3 +335,21 @@ body.night-mode .legend-header h3, body.night-mode .welcome-text h2, body.night-
   .container { padding: 12px; }
   .audio-bar { flex-wrap: wrap; }
 }
+
+
+/* Ultra-soft ivory, saffron and green: almost white surfaces */
+:root { --bg:#fcfbf8; --card:#fff; --text:#303b4b; --muted:#626c77; --border:#eceae4; --gold:#946b42; --maroon:#79544d; --teal:#456b5a; }
+body.morning-mode { background:#fcfbf8; background-image:linear-gradient(135deg,#fff8f0 0%,#fffefa 48%,#f2f8f2 100%); }
+.app-header { background:linear-gradient(100deg,#fff7ee,#fff 50%,#f1f8f2); border-bottom:1px solid #eceae4; }
+.datetime-card,.welcome-card,.splash-overlay { background:linear-gradient(120deg,#fff5e9,#fffefa 50%,#edf7ef); }
+.legend-card { background:linear-gradient(180deg,#fffaf4,#fff 30%); }
+.quote-box { background:#fff6ea; color:#604d38; border-left-color:#e8c69e; }
+.bubble { background:#f7f8fa; color:#344153; }
+.action-bubble { background:#f0f7f1; border-left-color:#bdd7c3; }
+.theme-chip,.nav-item.active span { background:#edf6ef; color:#42674f; }
+.day-badge,.cal-cell.active-day { background:#fff1e2; color:#795634; border-color:#f0dfc9; }
+.play-btn,.splash-btn { background:#e8f1f8; color:#304e69; border:1px solid #d5e3ee; box-shadow:none; }
+.pill-btn,.stop-btn { background:#fafbf9; color:#465569; border-color:#e4e8e4; }
+.splash-card { background:#fffefa; }
+body.night-mode { --bg:#20262f; --card:#2a313b; --text:#f1f3f5; --muted:#b7c0cb; }
+body.night-mode .datetime-card,body.night-mode .quote-box,body.night-mode .bubble { background:#303944; color:#edf1f5; }
