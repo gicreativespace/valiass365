@@ -1,0 +1,17 @@
+{
+  "name": "Valiass 365",
+  "short_name": "Valiass 365",
+  "description": "365 Days. 365 Legends. Two Friends Walking With You.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#161412",
+  "theme_color": "#c59b27",
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
