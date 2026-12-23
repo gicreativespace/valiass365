@@ -1,4 +1,4 @@
-const CACHE_NAME = "valiass-365-v5";
+const CACHE_NAME = "valiass-365-v6";
 
 const REQUIRED_ASSETS = [
   "./",
@@ -13,12 +13,7 @@ const REQUIRED_ASSETS = [
   "./assets/suri-subbu.png"
 ];
 
-const OPTIONAL_DATA_FILES = [
-  "./data/q1.json",
-  "./data/q2.json",
-  "./data/q3.json",
-  "./data/q4.json"
-];
+const OPTIONAL_DATA_FILES = ["./data/days-recovered.json"];
 
 // 1. Install: Cache core app files + any available quarterly JSON files
 self.addEventListener("install", function(event) {
