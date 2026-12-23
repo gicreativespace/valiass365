@@ -92,12 +92,7 @@ async function initApp() {
     document.body.classList.add("night-mode");
   }
 
-  const quarterFiles = [
-    "data/q1.json",
-    "data/q2.json",
-    "data/q3.json",
-    "data/q4.json"
-  ];
+  const quarterFiles = ["data/days-recovered.json"];
   let loadedDays = [];
 
   for (const file of quarterFiles) {
