@@ -447,3 +447,10 @@ body.dark-theme .cal-cell.active-day { background:#eee; color:#171717; }
 #mode-btn::before, #mode-btn::after { content:none; }
 #focus-label { font-size:1.2rem; }
 #focus-text { font-size:1.1rem; line-height:1.65; }
+
+/* Text-only personality attribution */
+.focus-person { display:flex; align-items:center; gap:.65rem; margin-top:.85rem; padding-top:.75rem; border-top:1px solid currentColor; }
+.focus-person[hidden] { display:none; }
+.focus-person-icon { font-size:1.25rem; }
+#focus-person-name { font-size:1rem; }
+#focus-person-role { font-size:.9rem; line-height:1.45; margin:.2rem 0 0; opacity:.8; }
