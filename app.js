@@ -1,5 +1,19 @@
 let currentLang = "en";
 let isNight = false;
+let darkTheme = false;
+function syncTimePeriod() {
+  const hour = new Date().getHours();
+  isNight = hour >= 17 || hour < 5;
+}
+function applyTheme() {
+  document.body.classList.toggle('dark-theme', darkTheme);
+  const btn = document.getElementById('mode-btn');
+  if (btn) {
+    btn.setAttribute('aria-label', darkTheme ? 'Switch to light theme' : 'Switch to dark theme');
+    btn.setAttribute('aria-pressed', String(darkTheme));
+    btn.textContent = darkTheme ? '☾ Dark' : '☀ Light';
+  }
+}
 let currentDay = 1;
 let daysData = [];
 
@@ -55,7 +69,12 @@ function updateClock() {
     timeEl.textContent = now.toLocaleTimeString("en-IN");
   }
 }
-setInterval(updateClock, 1000);
+setInterval(() => {
+  updateClock();
+  const previous = isNight;
+  syncTimePeriod();
+  if (previous !== isNight && daysData.length) renderDay(currentDay);
+}, 1000);
 
 // 2. Get Day of Year (1 to 365)
 function getDayOfYear() {
@@ -87,10 +106,9 @@ async function initApp() {
   updateClock();
   updateVisitStats();
 
-  if (new Date().getHours() >= 19) {
-    isNight = true;
-    document.body.classList.add("night-mode");
-  }
+  syncTimePeriod();
+  try { darkTheme = localStorage.getItem("valiass_theme") === "dark"; } catch (e) {}
+  applyTheme();
 
   const quarterFiles = ["data/days-recovered.json"];
   let loadedDays = [];
@@ -123,6 +141,7 @@ async function initApp() {
 // Local-time greeting
 function getTimeGreeting(lang) {
   const hour = new Date().getHours();
+  if (hour < 5) return lang === "te" ? "శుభరాత్రి నేస్తమా!" : "Good Night, Friend!";
   if (hour < 12) return lang === "te" ? "శుభోదయం నేస్తమా!" : "Good Morning, Friend!";
   if (hour < 17) return lang === "te" ? "శుభ మధ్యాహ్నం నేస్తమా!" : "Good Afternoon, Friend!";
   if (hour < 21) return lang === "te" ? "శుభ సాయంత్రం నేస్తమా!" : "Good Evening, Friend!";
@@ -163,19 +182,12 @@ function renderDay(dayNum) {
     realImg.src = item.personality.web_image_url;
   }
 
-  // Morning Confidence vs. Night Peace Reflection
-  if (isNight) {
-    document.getElementById("focus-label").textContent =
-      lang === "te" ? "నిద్రపోయే ముందు ప్రశాంత ఆలోచన:" : "Night Peace Reflection:";
-    document.getElementById("focus-text").textContent = item.night_reflection[lang];
-    document.getElementById("mode-btn").textContent = "☀️ Morning";
-  } else {
-    document.getElementById("focus-label").textContent =
-      lang === "te" ? "నేటి ఆత్మవిశ్వాస అడుగు:" : "Morning Confidence Boost:";
-    document.getElementById("focus-text").textContent = item.daily_takeaway[lang];
-    document.getElementById("mode-btn").textContent = "🌙 Night";
-  }
-
+  // Time-based inspiration, independent of the colour theme.
+  document.getElementById("focus-label").textContent = isNight
+    ? (lang === "te" ? "🌙 సాయంత్రపు స్ఫూర్తి" : "🌙 Evening Inspiration")
+    : (lang === "te" ? "🌅 ఉదయపు ప్రేరణ" : "🌅 Morning Motivation");
+  document.getElementById("focus-text").textContent = isNight
+    ? item.night_reflection[lang] : item.daily_takeaway[lang];
   document.querySelectorAll(".cal-cell").forEach(cell => {
     cell.classList.toggle("active-day", Number(cell.dataset.day) === currentDay);
   });
@@ -247,10 +259,9 @@ function toggleLanguage() {
 
 // 8. Toggle Morning / Night Mode
 function toggleDayNight() {
-  stopSpeech();
-  isNight = !isNight;
-  document.body.classList.toggle("night-mode", isNight);
-  renderDay(currentDay);
+  darkTheme = !darkTheme;
+  try { localStorage.setItem("valiass_theme", darkTheme ? "dark" : "light"); } catch (e) {}
+  applyTheme();
 }
 
 // 9. Built-In Offline Two-Voice Speech (Suri & Subbu)
@@ -279,6 +290,7 @@ subbuStory.pitch = 0.9;
 subbuStory.rate = 0.95;
 if (matchedVoice) subbuStory.voice = matchedVoice;
 // Suri Morning Action / Night Reflection
+syncTimePeriod();
 const closingText = isNight ? item.night_reflection[lang] : item.daily_takeaway[lang];
 const suriClosing = new SpeechSynthesisUtterance(closingText);
 suriClosing.lang = voiceLang;
