@@ -417,3 +417,33 @@ body { --credit-height:32px; --nav-height:76px; padding-bottom:calc(var(--credit
 #mode-btn::after { content:"Morning"; font-size:15px; font-weight:600; }
 body.night-mode #mode-btn::before { background:radial-gradient(circle at 29px 11px,#fff 0 8px,transparent 9px),#aebfd5; }
 body.night-mode #mode-btn::after { content:"Night"; }
+
+
+/* Independent monochrome dark theme */
+body.dark-theme {
+ --bg:#151515; --card:#222; --text:#f5f5f5; --muted:#c2c2c2;
+ --gold:#ddd; --maroon:#ccc; --teal:#ddd; --border:#444;
+ background:#151515; color:#f5f5f5; color-scheme:dark;
+}
+body.dark-theme .app-header, body.dark-theme .datetime-card,
+body.dark-theme .welcome-card, body.dark-theme .legend-card,
+body.dark-theme .bottom-ribbon, body.dark-theme .app-footer,
+body.dark-theme .stack-item, body.dark-theme .splash-card,
+body.dark-theme .splash-overlay, body.dark-theme .splash-art-wrap,
+body.dark-theme .bubble, body.dark-theme .action-bubble,
+body.dark-theme .quote-box, body.dark-theme .cal-cell,
+body.dark-theme .theme-chip, body.dark-theme .day-badge,
+body.dark-theme .pill-btn, body.dark-theme .play-btn, body.dark-theme .stop-btn,
+body.dark-theme .splash-btn, body.dark-theme .nav-item.active span {
+ background:#242424; color:#f5f5f5; border-color:#444;
+}
+body.dark-theme h1, body.dark-theme h2, body.dark-theme h3,
+body.dark-theme p, body.dark-theme .nav-item, body.dark-theme .gi-credit-btn,
+body.dark-theme .live-date, body.dark-theme .live-time, body.dark-theme .legend-role {
+ color:#f5f5f5;
+}
+body.dark-theme .cal-cell.active-day { background:#eee; color:#171717; }
+#mode-btn { font-size:1rem; gap:6px; }
+#mode-btn::before, #mode-btn::after { content:none; }
+#focus-label { font-size:1.2rem; }
+#focus-text { font-size:1.1rem; line-height:1.65; }
