@@ -402,3 +402,10 @@ body { padding-bottom:92px; }
  .tagline { display:none; }
  .nav-item small { font-size:0.78rem; }
 }
+
+
+/* Persistent credit below navigation on every tab */
+body { --credit-height:32px; --nav-height:76px; padding-bottom:calc(var(--credit-height) + var(--nav-height) + env(safe-area-inset-bottom, 0px)); }
+.bottom-ribbon, body.night-mode .bottom-ribbon { bottom:calc(var(--credit-height) + env(safe-area-inset-bottom, 0px)); height:var(--nav-height); }
+.app-footer { position:fixed; bottom:0; left:0; right:0; height:calc(var(--credit-height) + env(safe-area-inset-bottom, 0px)); padding:0 0 env(safe-area-inset-bottom, 0px); margin:0; display:flex; align-items:center; justify-content:center; background:#fffaf3; border-top:1px solid #ece7df; z-index:31; }
+.app-footer .gi-credit-btn { font-size:14px; color:#526173; padding:4px 10px; text-decoration:none; }
