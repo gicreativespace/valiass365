@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valiass 365</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon-512.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="morning-mode">
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="brand-wrap">
+      <img src="assets/icon-512.png" alt="Valiass 365" class="brand-icon" />
+      <div>
+        <h1 id="app-title">Valiass 365</h1>
+        <p class="tagline" id="app-tagline">Start your morning with confidence. End your night with peace.</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="lang-btn" class="pill-btn" onclick="toggleLanguage()">తెలుగు</button>
+      <button id="mode-btn" class="pill-btn" onclick="toggleDayNight()">🌙 Night</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT VIEWS -->
+  <main class="container">
+
+    <!-- TAB 1: HOME SCREEN -->
+    <section id="tab-home" class="tab-view active">
+      <!-- Live Calendar Day, Date & Time Strip -->
+      <div class="datetime-card">
+        <div class="day-badge" id="day-number">DAY 1 / 365</div>
+        <div class="live-date" id="live-date">Wednesday, Dec 23, 2026</div>
+        <div class="live-time" id="live-time">05:25:00 PM</div>
+      </div>
+
+      <!-- Suri & Subbu Welcome Banner -->
+      <div class="welcome-card">
+        <img src="assets/suri-subbu.png" alt="Suri and Subbu" class="mascot-duo" />
+        <div class="welcome-text">
+          <h2 id="welcome-heading">Welcome, Friend!</h2>
+          <p id="suri-intro"></p>
+        </div>
+      </div>
+
+      <!-- Today's Personality & Quote Card -->
+      <div class="legend-card">
+        <div class="legend-header">
+          <div class="portrait-wrap">
+            <img id="legend-img" src="" alt="Legend Portrait" onerror="this.style.display='none'; document.getElementById('legend-fallback').style.display='flex';" />
+            <div id="legend-fallback" class="initials-circle">APJ</div>
+          </div>
+          <div>
+            <span class="theme-chip" id="theme-chip">Dreams & Action</span>
+            <h3 id="legend-name">Dr. A.P.J. Abdul Kalam</h3>
+            <p class="legend-role" id="legend-role">Aerospace Scientist & 11th President of India</p>
+          </div>
+        </div>
+
+        <!-- Subbu Story -->
+        <div class="dialogue-row">
+          <img src="assets/subbu.png" alt="Subbu" class="avatar-sm" />
+          <p class="bubble" id="subbu-story"></p>
+        </div>
+
+        <!-- Golden Quote -->
+        <blockquote class="quote-box" id="daily-quote"></blockquote>
+
+        <!-- Morning Action / Night Reflection -->
+        <div class="dialogue-row">
+          <img src="assets/suri.png" alt="Suri" class="avatar-sm" />
+          <div class="bubble action-bubble">
+            <strong id="focus-label">Morning Confidence Boost:</strong>
+            <p id="focus-text"></p>
+          </div>
+        </div>
+
+        <!-- Built-in Offline Two-Voice Audio Player -->
+        <div class="audio-bar">
+          <button id="play-btn" class="play-btn" onclick="speakEpisode()">🔊 Listen to Suri & Subbu</button>
+          <button class="stop-btn" onclick="stopSpeech()">⏹ Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CALENDAR (365-DAY PICKER) -->
+    <section id="tab-calendar" class="tab-view">
+      <h2 id="cal-heading">365-Day Calendar</h2>
+      <p class="sub-hint">Tap any day to read and listen with Suri & Subbu.</p>
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+
+    <!-- TAB 3: QUOTES -->
+    <section id="tab-quotes" class="tab-view">
+      <h2 id="quotes-heading">Golden Quotes</h2>
+      <div id="quotes-list" class="list-stack"></div>
+    </section>
+
+    <!-- TAB 4: STORIES -->
+    <section id="tab-stories" class="tab-view">
+      <h2 id="stories-heading">Legends & Their Work</h2>
+      <div id="stories-list" class="list-stack"></div>
+    </section>
+
+    <!-- TAB 5: PROFILE -->
+    <section id="tab-profile" class="tab-view">
+      <div class="profile-card">
+        <img src="assets/valiass-logo.png" alt="Valiass Initiatives" class="valiass-banner" />
+        <h2 id="profile-title">Your Valiass 365 Journey</h2>
+        <p id="profile-sub">365 Days. 365 Legends. Two Friends Walking With You.</p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span id="stat-day">1</span>
+            <small>Current Day</small>
+          </div>
+          <div class="stat-box">
+            <span id="stat-streak">1</span>
+            <small>Days Visited</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CREDIT -->
+    <footer class="app-footer">
+      <button class="gi-credit-btn" onclick="openGIModal()">
+        A work by <strong>Godavari Create Space</strong>
+      </button>
+    </footer>
+  </main>
+
+  <!-- BOTTOM 5-TAB RIBBON -->
+  <nav class="bottom-ribbon">
+    <button class="nav-item active" onclick="switchTab('home', this)">
+      <span>🏠</span><small>Home</small>
+    </button>
+    <button class="nav-item" onclick="switchTab('calendar', this)">
+      <span>📅</span><small>Calendar</small>
+    </button>
+    <button class="nav-item" onclick="switchTab('quotes', this)">
+      <span>💬</span><small>Quotes</small>
+    </button>
+    <button class="nav-item" onclick="switchTab('stories', this)">
+      <span>📖</span><small>Stories</small>
+    </button>
+    <button class="nav-item" onclick="switchTab('profile', this)">
+      <span>👤</span><small>Profile</small>
+    </button>
+  </nav>
+
+  <!-- GODAVARI CREATE SPACE POPUP MODAL -->
+  <div id="gi-modal" class="modal-backdrop" onclick="closeGIModal(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="forceCloseGIModal()">✕</button>
+      <div class="gi-word-logo">
+        <span class="gi-monogram">GI</span>
+        <span class="gi-wordmark">GODAVARI CREATE SPACE</span>
+      </div>
+      <h3>Welcome to Godavari Create Space!</h3>
+      <p>For your digital needs, websites, apps, and creative designs, contact us anytime.</p>
+      <a href="https://wa.me."
+         target="_blank" rel="noopener" class="whatsapp-btn">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
