@@ -120,6 +120,15 @@ async function initApp() {
   }
 }
 
+// Local-time greeting
+function getTimeGreeting(lang) {
+  const hour = new Date().getHours();
+  if (hour < 12) return lang === "te" ? "శుభోదయం నేస్తమా!" : "Good Morning, Friend!";
+  if (hour < 17) return lang === "te" ? "శుభ మధ్యాహ్నం నేస్తమా!" : "Good Afternoon, Friend!";
+  if (hour < 21) return lang === "te" ? "శుభ సాయంత్రం నేస్తమా!" : "Good Evening, Friend!";
+  return lang === "te" ? "శుభరాత్రి నేస్తమా!" : "Good Night, Friend!";
+}
+
 // 5. Render Active Day on Home Screen
 function renderDay(dayNum) {
   currentDay = dayNum;
@@ -129,7 +138,7 @@ function renderDay(dayNum) {
   document.getElementById("day-number").textContent = "DAY " + item.day + " / 365";
   document.getElementById("stat-day").textContent = item.day;
   document.getElementById("welcome-heading").textContent =
-    lang === "te" ? "స్వాగతం నేస్తమా!" : "Welcome, Friend!";
+    getTimeGreeting(lang);
   document.getElementById("suri-intro").textContent = item.suri_intro[lang];
   document.getElementById("theme-chip").textContent = item.theme;
   document.getElementById("legend-name").textContent = item.personality[lang];
@@ -321,5 +330,5 @@ if (enterBtn) {
 enterBtn.addEventListener("click", hideSplash);
 }
 // Automatically dismiss after 2.6 seconds if user doesn't tap early
-setTimeout(hideSplash, 2600);
+setTimeout(hideSplash, 2000);
 })();
