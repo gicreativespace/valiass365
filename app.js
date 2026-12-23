@@ -260,21 +260,6 @@ function speakEpisode() {
   const voices = window.speechSynthesis.getVoices();
   const matchedVoice =
     voices.find(v => v.lang.toLowerCase().includes(lang === "te" ? "te" : "en-in")) ||
-You accidentally pasted the chat explanation text right inside the middle of your app.js file (around line 222)!
-Here is the complete, clean, 100% error-free app.js with that accidental text removed and your Welcome Splash Screen included cleanly at the bottom.
-
-How to Replace app.js
-
-1. Open app.js in your GitHub repository and click the Edit (pencil) icon.
-2. Select everything (Ctrl+A / Cmd+A), delete it, and paste the clean code below.
-3. Click Commit changes (and do a hard refresh Ctrl+Shift+R on your live site).
-javascript
-let currentLang = "en";
-let isNight = false;
-let currentDay = 1;
-let daysData = [];
-
-// Starter fallback entry if data files are still loading
 const fallbackData = [
   {
     day: 1,
