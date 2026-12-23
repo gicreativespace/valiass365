@@ -10,6 +10,24 @@
 </head>
 <body class="morning-mode">
 
+  <!-- WELCOME SPLASH SCREEN -->
+  <div id="splashScreen" class="splash-overlay" role="dialog" aria-label="Welcome to Valiass 365">
+    <div class="splash-card">
+      <img src="assets/valiass-logo.png" alt="Valiass 365 Logo" class="splash-logo" />
+      <h1 class="splash-title">Valiass 365</h1>
+      <p class="splash-subtitle-te">సూరి &amp; సుబ్బుతో 365 రోజుల విజ్ఞాన యాత్ర</p>
+      <p class="splash-subtitle-en">365 Days of Wisdom with Suri &amp; Subbu</p>
+
+      <div class="splash-art-wrap">
+        <img src="assets/suri-subbu.png" alt="Suri and Subbu welcoming you" class="splash-duo-img" />
+      </div>
+
+      <button id="enterAppBtn" class="splash-btn" type="button">
+        ప్రారంభించండి • Enter
+      </button>
+    </div>
+  </div>
+
   <!-- TOP HEADER -->
   <header class="app-header">
     <div class="brand-wrap">
@@ -54,9 +72,9 @@
             <div id="legend-fallback" class="initials-circle">APJ</div>
           </div>
           <div>
-            <span class="theme-chip" id="theme-chip">Dreams & Action</span>
+            <span class="theme-chip" id="theme-chip">Dreams &amp; Action</span>
             <h3 id="legend-name">Dr. A.P.J. Abdul Kalam</h3>
-            <p class="legend-role" id="legend-role">Aerospace Scientist & 11th President of India</p>
+            <p class="legend-role" id="legend-role">Aerospace Scientist &amp; 11th President of India</p>
           </div>
         </div>
 
@@ -80,7 +98,7 @@
 
         <!-- Built-in Offline Two-Voice Audio Player -->
         <div class="audio-bar">
-          <button id="play-btn" class="play-btn" onclick="speakEpisode()">🔊 Listen to Suri & Subbu</button>
+          <button id="play-btn" class="play-btn" onclick="speakEpisode()">🔊 Listen to Suri &amp; Subbu</button>
           <button class="stop-btn" onclick="stopSpeech()">⏹ Stop</button>
         </div>
       </div>
@@ -89,7 +107,7 @@
     <!-- TAB 2: CALENDAR (365-DAY PICKER) -->
     <section id="tab-calendar" class="tab-view">
       <h2 id="cal-heading">365-Day Calendar</h2>
-      <p class="sub-hint">Tap any day to read and listen with Suri & Subbu.</p>
+      <p class="sub-hint">Tap any day to read and listen with Suri &amp; Subbu.</p>
       <div id="calendar-grid" class="calendar-grid"></div>
     </section>
 
@@ -101,7 +119,7 @@
 
     <!-- TAB 4: STORIES -->
     <section id="tab-stories" class="tab-view">
-      <h2 id="stories-heading">Legends & Their Work</h2>
+      <h2 id="stories-heading">Legends &amp; Their Work</h2>
       <div id="stories-list" class="list-stack"></div>
     </section>
 
