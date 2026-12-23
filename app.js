@@ -144,6 +144,16 @@ async function initApp() {
 }
 
 // Local-time greeting
+// Adapt morning greetings embedded in the daily data without changing the story.
+function getSuriIntro(item, lang) {
+  const intro = item.suri_intro[lang] || "";
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 12) return intro;
+  const greeting = lang === "te"
+    ? (hour < 5 || hour >= 21 ? "శుభరాత్రి" : hour < 17 ? "శుభ మధ్యాహ్నం" : "శుభ సాయంత్రం")
+    : (hour < 5 || hour >= 21 ? "Good night" : hour < 17 ? "Good afternoon" : "Good evening");
+  return intro.replace(/Good morning/gi, greeting).replace(/శుభోదయం|శుభోదయము|శుభోదయo/g, greeting);
+}
 function getTimeGreeting(lang) {
   const hour = new Date().getHours();
   if (hour < 5) return lang === "te" ? "శుభరాత్రి నేస్తమా!" : "Good Night, Friend!";
@@ -163,7 +173,7 @@ function renderDay(dayNum) {
   document.getElementById("stat-day").textContent = item.day;
   document.getElementById("welcome-heading").textContent =
     getTimeGreeting(lang);
-  document.getElementById("suri-intro").textContent = item.suri_intro[lang];
+  document.getElementById("suri-intro").textContent = getSuriIntro(item, lang);
   document.getElementById("theme-chip").textContent = item.theme;
   document.getElementById("legend-name").textContent = item.personality[lang];
   document.getElementById("legend-role").textContent =
@@ -291,7 +301,7 @@ function speakEpisode() {
     voices.find(v => v.lang.toLowerCase().includes(lang === "te" ? "te" : "en-in")) ||
 voices.find(v => v.lang.toLowerCase().startsWith(lang));
 // Suri Greeting (Brighter, slightly higher pitch)
-const suriIntro = new SpeechSynthesisUtterance(item.suri_intro[lang]);
+const suriIntro = new SpeechSynthesisUtterance(getSuriIntro(item, lang));
 suriIntro.lang = voiceLang;
 suriIntro.pitch = 1.15;
 suriIntro.rate = 0.98;
