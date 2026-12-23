@@ -1,4 +1,4 @@
-const CACHE_NAME = "valiass-365-v8";
+const CACHE_NAME = "valiass-365-v9";
 
 const REQUIRED_ASSETS = [
   "./",
