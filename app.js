@@ -74,11 +74,14 @@ function updateClock() {
     timeEl.textContent = now.toLocaleTimeString("en-IN");
   }
 }
+let lastGreeting = getTimeGreeting(currentLang);
 setInterval(() => {
   updateClock();
   const previous = isNight;
   syncTimePeriod();
-  if (previous !== isNight && daysData.length) renderDay(currentDay);
+  const greeting = getTimeGreeting(currentLang);
+  if ((previous !== isNight || greeting !== lastGreeting) && daysData.length) renderDay(currentDay);
+  lastGreeting = greeting;
 }, 1000);
 
 // 2. Get Day of Year (1 to 365)
